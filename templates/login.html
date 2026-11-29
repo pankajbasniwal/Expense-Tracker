@@ -1,42 +1,215 @@
+
 {% load static %}
 <!DOCTYPE html>
-<html>
+<html lang="en">
 <head>
-    <link rel="stylesheet" href="{% static 'css/style.css' %}">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
     <title>Login - Expense Tracker</title>
+
+    <link rel="stylesheet" href="{% static 'css/style.css' %}">
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', sans-serif;
+        }
+
+        body {
+            min-height: 100vh;
+            background: linear-gradient(135deg, #eef2ff, #f5f3ff);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+            color: #1f2937;
+        }
+
+        .login-container {
+            width: 100%;
+            max-width: 430px;
+            background: white;
+            padding: 40px;
+            border-radius: 18px;
+            box-shadow: 0 10px 35px rgba(79, 70, 229, 0.12);
+        }
+
+        .logo {
+            width: 65px;
+            height: 65px;
+            background: linear-gradient(135deg, #4f46e5, #7c3aed);
+            color: white;
+            border-radius: 16px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-size: 30px;
+            margin: 0 auto 20px;
+        }
+
+        h1 {
+            text-align: center;
+            color: #3730a3;
+            font-size: 28px;
+            margin-bottom: 10px;
+        }
+
+        .subtitle {
+            text-align: center;
+            color: #6b7280;
+            font-size: 14px;
+            margin-bottom: 30px;
+        }
+
+        form {
+            width: 100%;
+        }
+
+        form p {
+            margin-bottom: 18px;
+        }
+
+        form label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 600;
+            color: #374151;
+            font-size: 14px;
+        }
+
+        form input {
+            width: 100%;
+            padding: 13px;
+            border: 1px solid #d1d5db;
+            border-radius: 9px;
+            outline: none;
+            font-size: 15px;
+            transition: 0.3s;
+        }
+
+        form input:focus {
+            border-color: #6366f1;
+            box-shadow: 0 0 0 3px rgba(99, 102, 241, 0.12);
+        }
+
+        button {
+            width: 100%;
+            padding: 14px;
+            border: none;
+            border-radius: 9px;
+            background: linear-gradient(135deg, #4f46e5, #7c3aed);
+            color: white;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 15px rgba(79, 70, 229, 0.25);
+        }
+
+        .register-link {
+            text-align: center;
+            margin-top: 25px;
+            color: #6b7280;
+            font-size: 14px;
+        }
+
+        .register-link a {
+            color: #4f46e5;
+            font-weight: 600;
+            text-decoration: none;
+        }
+
+        .register-link a:hover {
+            text-decoration: underline;
+        }
+
+        .logout-section {
+            margin-top: 18px;
+            text-align: center;
+        }
+
+        .logout-section button {
+            background: #f3f4f6;
+            color: #4b5563;
+            border: 1px solid #e5e7eb;
+            font-size: 14px;
+            padding: 11px;
+        }
+
+        .logout-section button:hover {
+            background: #fee2e2;
+            color: #dc2626;
+            box-shadow: none;
+        }
+
+        @media (max-width: 480px) {
+            .login-container {
+                padding: 28px 22px;
+            }
+
+            h1 {
+                font-size: 24px;
+            }
+        }
+    </style>
 </head>
 
 <body>
 
-    <h1>Login to Your Account</h1>
+    <div class="login-container">
 
-    <form method="POST">
+        <div class="logo">₹</div>
 
-        {% csrf_token %}
+        <h1>Welcome Back!</h1>
 
-        {{ form.as_p }}
+        <p class="subtitle">
+            Login to manage your income and expenses.
+        </p>
 
-        <button type="submit">
-            Login
-        </button>
+        <!-- Login Form -->
+        <form method="POST">
 
-    </form>
+            {% csrf_token %}
 
-    <form method="POST" action="{% url 'logout' %}">
+            {{ form.as_p }}
 
-    {% csrf_token %}
+            <button type="submit">
+                Login to Account
+            </button>
 
-    <button type="submit">
-        Logout
-    </button>
+        </form>
 
-</form>
-    <p>
-        Don't have an account?
-        <a href="{% url 'register' %}">
-            Register
-        </a>
-    </p>
+        <!-- Logout Form -->
+        <div class="logout-section">
+
+            <form method="POST" action="{% url 'logout' %}">
+
+                {% csrf_token %}
+
+                <button type="submit">
+                    Logout
+                </button>
+
+            </form>
+
+        </div>
+
+        <!-- Register Link -->
+        <p class="register-link">
+            Don't have an account?
+            <a href="{% url 'register' %}">
+                Create Account
+            </a>
+        </p>
+
+    </div>
 
 </body>
 </html>

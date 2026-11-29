@@ -772,3 +772,164 @@ body {
     }
 
 }
+
+/* =================================
+   RESPONSIVE DESIGN
+   Personal Expense Tracker
+================================= */
+
+/* Prevent horizontal scrolling */
+* {
+    box-sizing: border-box;
+}
+
+html {
+    width: 100%;
+    overflow-x: hidden;
+}
+
+body {
+    width: 100%;
+    margin: 0;
+    overflow-x: hidden;
+}
+
+/* Images and charts */
+img,
+canvas {
+    max-width: 100%;
+}
+
+/* Tablet screens */
+@media screen and (max-width: 992px) {
+
+    .container {
+        width: 95%;
+        max-width: 100%;
+    }
+
+    .dashboard-container {
+        width: 95%;
+    }
+
+    .cards,
+    .summary-cards,
+    .chart-container {
+        gap: 15px;
+    }
+}
+
+/* Mobile screens */
+@media screen and (max-width: 768px) {
+
+    body {
+        font-size: 14px;
+    }
+
+    h1 {
+        font-size: 25px;
+    }
+
+    h2 {
+        font-size: 21px;
+    }
+
+    h3 {
+        font-size: 17px;
+    }
+
+    .container,
+    .dashboard-container {
+        width: 94%;
+        margin: 15px auto;
+        padding: 15px;
+    }
+
+    /* Navigation */
+    nav,
+    .navbar {
+        flex-wrap: wrap;
+        gap: 10px;
+        padding: 12px;
+    }
+
+    nav a,
+    .navbar a {
+        font-size: 13px;
+    }
+
+    /* Dashboard cards */
+    .cards,
+    .summary-cards,
+    .stats-container {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 12px;
+    }
+
+    .card {
+        padding: 15px;
+        min-width: 0;
+    }
+
+    /* Charts */
+    .chart-container,
+    .charts-container {
+        display: grid;
+        grid-template-columns: 1fr;
+        gap: 15px;
+    }
+
+    /* Forms */
+    form {
+        width: 100%;
+    }
+
+    input,
+    select,
+    textarea {
+        width: 100%;
+        max-width: 100%;
+        font-size: 16px;
+    }
+
+    button {
+        max-width: 100%;
+    }
+
+    /* Tables */
+    .table-container {
+        width: 100%;
+        overflow-x: auto;
+    }
+
+    table {
+        min-width: 550px;
+    }
+
+}
+
+/* Small mobile screens */
+@media screen and (max-width: 480px) {
+
+    h1 {
+        font-size: 22px;
+    }
+
+    .cards,
+    .summary-cards,
+    .stats-container {
+        grid-template-columns: 1fr;
+    }
+
+    .container,
+    .dashboard-container {
+        width: 96%;
+        padding: 12px;
+    }
+
+    button {
+        padding: 10px 14px;
+    }
+
+}
