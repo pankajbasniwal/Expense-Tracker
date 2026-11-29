@@ -1,24 +1,23 @@
 
-const CACHE_NAME = "expense-tracker-v1";
+const CACHE_NAME = "expense-tracker-v2";
 
-const FILES_TO_CACHE = [
-    "/",
+const STATIC_FILES = [
     "/static/css/style.css",
     "/static/manifest.json"
 ];
 
-// Install service worker
+// Install
 self.addEventListener("install", event => {
     event.waitUntil(
         caches.open(CACHE_NAME).then(cache => {
-            return cache.addAll(FILES_TO_CACHE);
+            return cache.addAll(STATIC_FILES);
         })
     );
 
     self.skipWaiting();
 });
 
-// Activate service worker
+// Activate
 self.addEventListener("activate", event => {
     event.waitUntil(
         caches.keys().then(keys => {
@@ -33,30 +32,40 @@ self.addEventListener("activate", event => {
     self.clients.claim();
 });
 
-// Handle requests
+// Cache static files only
 self.addEventListener("fetch", event => {
 
-    if (event.request.method !== "GET") {
+    const request = event.request;
+    const url = new URL(request.url);
+
+    if (
+        request.method !== "GET" ||
+        url.origin !== self.location.origin ||
+        !url.pathname.startsWith("/static/")
+    ) {
         return;
     }
 
     event.respondWith(
-        fetch(event.request)
-            .then(response => {
+        caches.match(request).then(cachedResponse => {
 
-                if (response.ok &&
-                    new URL(event.request.url).origin === self.location.origin) {
+            if (cachedResponse) {
+                return cachedResponse;
+            }
 
-                    const responseCopy = response.clone();
+            return fetch(request).then(response => {
+
+                if (response.ok) {
+                    const copy = response.clone();
 
                     caches.open(CACHE_NAME).then(cache => {
-                        cache.put(event.request, responseCopy);
+                        cache.put(request, copy);
                     });
                 }
 
                 return response;
-            })
-            .catch(() => caches.match(event.request))
+            });
+        })
     );
 
 });
